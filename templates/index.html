@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectEd AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="bg-pattern"></div>
+
+  <div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-emblem">
+        <div class="emblem-ring">
+          <span class="emblem-icon">🗳️</span>
+        </div>
+      </div>
+      <div class="header-text">
+        <h1 class="app-title">ElectEd <span>AI Assistant</span></h1>
+        <p class="app-subtitle">Your guide to India's democratic process</p>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        <span>Live</span>
+      </div>
+    </header>
+
+    <!-- TOPIC PILLS -->
+    <div class="topic-pills">
+      <span class="pills-label">Quick topics:</span>
+      <button class="pill" onclick="sendQuick('How does voter registration work in India?')">🗒 Voter Registration</button>
+      <button class="pill" onclick="sendQuick('What is an EVM?')">🖥 EVM</button>
+      <button class="pill" onclick="sendQuick('What is NOTA?')">✖ NOTA</button>
+      <button class="pill" onclick="sendQuick('How does Lok Sabha election work?')">🏛 Lok Sabha</button>
+      <button class="pill" onclick="sendQuick('What is the Election Commission of India?')">⚖ Election Commission</button>
+      <button class="pill" onclick="sendQuick('What is the Model Code of Conduct?')">📜 Model Code</button>
+    </div>
+
+    <!-- CHAT AREA -->
+    <main class="chat-area" id="chatArea">
+
+      <!-- Welcome message -->
+      <div class="message-row bot-row" id="welcomeMsg">
+        <div class="avatar bot-avatar">🗳️</div>
+        <div class="bubble bot-bubble">
+          <div class="bubble-label">ElectEd AI</div>
+          <p>Namaste! 🙏 I'm <strong>ElectEd</strong>, your guide to understanding India's election process.</p>
+          <p style="margin-top:8px;">Ask me anything about voter registration, EVMs, NOTA, Lok Sabha elections, or any part of India's democratic system. You can also click a topic above to get started!</p>
+          <div class="bubble-time">Just now</div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- INPUT AREA -->
+    <footer class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          class="chat-input"
+          placeholder="Ask about Indian elections… e.g. 'How do I register to vote?'"
+          rows="1"
+          onkeydown="handleKey(event)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+            <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
+          </svg>
+        </button>
+      </div>
+      <p class="input-disclaimer">ElectEd provides general civic education. Always verify with official ECI sources at <a href="https://eci.gov.in" target="_blank">eci.gov.in</a>.</p>
+    </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
